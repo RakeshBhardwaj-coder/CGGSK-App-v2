@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+#home,
+#process,
+#information,
+#aboutus,
+#sadhna {
+  scroll-margin-top: 80px;
+}
+
+body {
+  margin: 0;
+  @apply bg-white text-gray-900 transition-colors duration-300;
+}
+
+/* Dark mode overrides */
+html.dark body {
+  @apply bg-gray-950 text-gray-100;
+}

@@ -1,0 +1,38 @@
+.admin-topbar {
+  background: #fff; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 900;
+}
+.admin-crumb { font-size: 11px; color: #64748b; font-weight: 600; text-transform: uppercase; }
+.admin-crumb span { color: #4f46e5; }
+.admin-page-title { font-size: 20px; font-weight: 800; color: #1e293b; margin: 2px 0 0 0; }
+.admin-top-actions { display: flex; align-items: center; gap: 12px; }
+.admin-email-badge {
+  background: #f1f5f9; border: 1px solid #cbd5e1; padding: 6px 14px;
+  border-radius: 20px; font-size: 13px; font-weight: 600; color: #334155;
+  display: flex; align-items: center; gap: 6px;
+}
+.admin-btn { padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+.admin-btn-line { background: #fff; border: 1px solid #cbd5e1; color: #334155; }
+.admin-btn-line:hover { background: #f8fafc; }
+.admin-mobile-toggle { display: none; }
+
+@media(max-width: 768px) {
+  .admin-mobile-toggle { display: inline-flex; }
+  .admin-email-badge { display: none; }
+  .admin-topbar { padding: 15px 15px; }
+}
+
+.admin-topbar {
+  position: relative;
+  z-index: 100;
+}
+
+.admin-btn {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.crumb-link:hover {
+  text-decoration: underline;
+  color: #4f46e5;
+}

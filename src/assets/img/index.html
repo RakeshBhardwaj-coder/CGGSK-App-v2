@@ -1,0 +1,1508 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width,initial-scale=1">
+   <meta name="robots" content="noindex,nofollow">
+   <meta name="theme-color" content="#24252f">
+   <title>CG Gramin Sadhna Kendra — Admin</title>
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+      rel="stylesheet">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+   <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
+   <style>
+      :root {
+         --side: #24252f;
+         --ink: #27283a;
+         --muted: #85889b;
+         --line: #ececf4;
+         --canvas: #f6f7fc;
+         --purple: #7b69dc;
+         --blue: #5ca9d3;
+         --cyan: #53b9cc;
+         --lav: #eeedfb;
+         --white: #fff;
+         --red: #df5f77;
+         --green: #2ea783
+      }
+
+      * {
+         box-sizing: border-box
+      }
+
+      body {
+         margin: 0;
+         background: var(--canvas);
+         color: var(--ink);
+         font: 14px Inter, "Noto Sans Devanagari", sans-serif
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+         font: inherit
+      }
+
+      button {
+         cursor: pointer
+      }
+
+      a {
+         color: inherit
+      }
+
+      .hidden {
+         display: none !important
+      }
+
+      .app {
+         min-height: 100vh;
+         display: grid;
+         grid-template-columns: 248px minmax(0, 1fr)
+      }
+
+      .sidebar {
+         background: var(--side);
+         color: #f6f6fb;
+         padding: 24px 15px;
+         display: flex;
+         flex-direction: column;
+         gap: 24px;
+         min-height: 100vh
+      }
+
+      .brand {
+         display: flex;
+         align-items: center;
+         gap: 12px;
+         padding: 0 10px 20px;
+         border-bottom: 1px solid #ffffff14
+      }
+
+      .brand-mark {
+         width: 42px;
+         height: 42px;
+         border-radius: 13px;
+         background: linear-gradient(140deg, #54bfd0, #7b69dc);
+         display: grid;
+         place-items: center;
+         font-size: 19px
+      }
+
+      .brand-name {
+         font-size: 12px;
+         font-weight: 800;
+         line-height: 1.5
+      }
+
+      .brand-name small {
+         display: block;
+         font-size: 9px;
+         color: #a8a9bb;
+         font-weight: 500;
+         letter-spacing: .06em
+      }
+
+      .nav-label {
+         color: #85879b;
+         font-size: 10px;
+         font-weight: 700;
+         letter-spacing: .13em;
+         padding: 0 12px;
+         margin: 3px 0 7px
+      }
+
+      .nav {
+         display: grid;
+         gap: 5px
+      }
+
+      .nav button {
+         border: 0;
+         color: #bfc0ce;
+         background: transparent;
+         border-radius: 10px;
+         text-align: left;
+         padding: 12px 13px;
+         display: flex;
+         align-items: center;
+         gap: 13px
+      }
+
+      .nav button i {
+         width: 18px;
+         text-align: center
+      }
+
+      .nav button:hover {
+         background: #ffffff0c;
+         color: #fff
+      }
+
+      .nav button.active {
+         color: white;
+         background: linear-gradient(110deg, #54b8cc, #8170dc);
+         box-shadow: 0 7px 20px #12131b35
+      }
+
+      .sidebar-bottom {
+         margin-top: auto
+      }
+
+      .profile {
+         border-top: 1px solid #ffffff18;
+         padding: 18px 7px 0;
+         display: flex;
+         align-items: center;
+         gap: 10px
+      }
+
+      .avatar {
+         height: 36px;
+         width: 36px;
+         border-radius: 50%;
+         background: #e7e8fb;
+         color: #6053b6;
+         display: grid;
+         place-items: center;
+         font-weight: 800
+      }
+
+      .profile strong {
+         display: block;
+         font-size: 11px
+      }
+
+      .profile small {
+         color: #a7a8ba;
+         font-size: 10px
+      }
+
+      .main {
+         min-width: 0;
+         padding: 25px 30px 40px
+      }
+
+      .topbar {
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         gap: 18px;
+         margin-bottom: 25px
+      }
+
+      .crumb {
+         color: #9294a6;
+         font-size: 12px;
+         margin-bottom: 7px
+      }
+
+      .page-title {
+         font-size: 25px;
+         letter-spacing: -.7px;
+         margin: 0;
+         font-weight: 800
+      }
+
+      .top-actions {
+         display: flex;
+         align-items: center;
+         gap: 10px
+      }
+
+      .search {
+         background: #fff;
+         border: 1px solid var(--line);
+         border-radius: 10px;
+         padding: 11px 13px;
+         display: flex;
+         align-items: center;
+         gap: 9px;
+         width: min(250px, 30vw);
+         color: #9b9db0
+      }
+
+      .search input {
+         border: 0;
+         outline: 0;
+         width: 100%;
+         min-width: 0
+      }
+
+      .btn {
+         border: 0;
+         border-radius: 9px;
+         padding: 10px 13px;
+         font-weight: 600;
+         font-size: 12px;
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+         gap: 8px
+      }
+
+      .btn-primary {
+         background: linear-gradient(110deg, #55b7ce, #8170dc);
+         color: white
+      }
+
+      .btn-soft {
+         background: #f1efff;
+         color: #695bc1
+      }
+
+      .btn-line {
+         background: #fff;
+         border: 1px solid var(--line);
+         color: #686a80
+      }
+
+      .btn-danger {
+         background: #fff0f2;
+         color: #cf4c68
+      }
+
+      .btn:disabled {
+         opacity: .55;
+         cursor: wait
+      }
+
+      .welcome {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         gap: 20px;
+         margin-bottom: 21px
+      }
+
+      .welcome h2 {
+         margin: 0 0 7px;
+         font-size: 18px
+      }
+
+      .welcome p {
+         margin: 0;
+         color: var(--muted);
+         font-size: 12px
+      }
+
+      .date-chip {
+         padding: 10px 13px;
+         background: white;
+         border: 1px solid var(--line);
+         border-radius: 10px;
+         color: #77798e;
+         font-size: 12px;
+         white-space: nowrap
+      }
+
+      .stats {
+         display: grid;
+         grid-template-columns: repeat(4, minmax(0, 1fr));
+         gap: 15px;
+         margin-bottom: 18px
+      }
+
+      .card {
+         background: #fff;
+         border: 1px solid #eeeff6;
+         border-radius: 15px;
+         box-shadow: 0 5px 18px #25264805
+      }
+
+      .stat {
+         padding: 18px
+      }
+
+      .stat-top {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         color: #8c8ea2;
+         font-size: 11px;
+         font-weight: 600
+      }
+
+      .stat-icon {
+         width: 36px;
+         height: 36px;
+         border-radius: 11px;
+         display: grid;
+         place-items: center
+      }
+
+      .ic-purple {
+         background: #eeebff;
+         color: #7966db
+      }
+
+      .ic-blue {
+         background: #e4f4fb;
+         color: #439fc8
+      }
+
+      .ic-cyan {
+         background: #e2f7f7;
+         color: #39aeb6
+      }
+
+      .ic-pink {
+         background: #fff0f5;
+         color: #df7299
+      }
+
+      .stat-value {
+         font-size: 27px;
+         font-weight: 800;
+         letter-spacing: -1px;
+         margin: 14px 0 6px
+      }
+
+      .stat-foot {
+         font-size: 10px;
+         color: #999bad
+      }
+
+      .content-grid {
+         display: grid;
+         grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+         gap: 17px;
+         margin-bottom: 18px
+      }
+
+      .panel {
+         padding: 20px
+      }
+
+      .panel-head {
+         display: flex;
+         align-items: flex-start;
+         justify-content: space-between;
+         gap: 12px;
+         margin-bottom: 18px
+      }
+
+      .panel-head h3 {
+         margin: 0 0 5px;
+         font-size: 14px
+      }
+
+      .panel-head p {
+         margin: 0;
+         color: #9a9caf;
+         font-size: 11px
+      }
+
+      .chart-area {
+         height: 190px;
+         position: relative;
+         padding: 5px 0 23px 30px
+      }
+
+      .chart-grid {
+         position: absolute;
+         inset: 8px 0 25px 30px;
+         display: flex;
+         flex-direction: column;
+         justify-content: space-between
+      }
+
+      .grid-line {
+         border-top: 1px dashed #e6e7f0
+      }
+
+      .chart-svg {
+         width: 100%;
+         height: 100%;
+         position: relative
+      }
+
+      .chart-labels {
+         position: absolute;
+         bottom: 0;
+         left: 30px;
+         right: 0;
+         display: flex;
+         justify-content: space-between;
+         color: #a3a5b4;
+         font-size: 9px
+      }
+
+      .weather-card {
+         background: linear-gradient(135deg, #59b7d0, #6c8fd2 50%, #876ac5);
+         color: #fff;
+         min-height: 100%;
+         padding: 20px;
+         overflow: hidden
+      }
+
+      .weather-top {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         font-size: 11px;
+         color: #ffffffd9
+      }
+
+      .weather-top button {
+         border: 1px solid #ffffff5c;
+         background: #ffffff1c;
+         color: #fff;
+         border-radius: 8px;
+         padding: 7px 9px
+      }
+
+      .weather-place {
+         font-size: 11px;
+         color: #ffffffd9;
+         margin-top: 19px
+      }
+
+      .weather-main {
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         gap: 8px;
+         margin: 5px 0 12px
+      }
+
+      .temperature {
+         font-size: 46px;
+         font-weight: 700;
+         letter-spacing: -2px
+      }
+
+      .weather-icon {
+         font-size: 45px
+      }
+
+      .weather-desc {
+         font-size: 12px;
+         color: #ffffffeb
+      }
+
+      .weather-meta {
+         display: grid;
+         grid-template-columns: 1fr 1fr;
+         gap: 9px;
+         margin-top: 18px
+      }
+
+      .weather-meta div {
+         border: 1px solid #ffffff38;
+         background: #ffffff12;
+         border-radius: 10px;
+         padding: 10px
+      }
+
+      .weather-meta small {
+         display: block;
+         font-size: 10px;
+         color: #ffffffbd;
+         margin-bottom: 6px
+      }
+
+      .weather-meta strong {
+         font-size: 13px
+      }
+
+      .weather-credit {
+         display: block;
+         margin-top: 12px;
+         font-size: 9px;
+         color: #ffffffb8
+      }
+
+      .section {
+         display: none
+      }
+
+      .section.active {
+         display: block
+      }
+
+      .form-grid {
+         display: grid;
+         grid-template-columns: repeat(2, minmax(0, 1fr));
+         gap: 14px
+      }
+
+      .field {
+         display: grid;
+         gap: 7px;
+         min-width: 0
+      }
+
+      .field.full {
+         grid-column: 1/-1
+      }
+
+      .field label {
+         font-size: 11px;
+         font-weight: 700;
+         color: #666980
+      }
+
+      .field input,
+      .field select,
+      .field textarea,
+      .form-input {
+         width: 100%;
+         min-width: 0;
+         border: 1px solid #e5e6f0;
+         background: #fff;
+         border-radius: 9px;
+         padding: 11px 12px;
+         outline: none;
+         color: var(--ink)
+      }
+
+      .field input:focus,
+      .field select:focus,
+      .field textarea:focus,
+      .form-input:focus {
+         border-color: #9588e9;
+         box-shadow: 0 0 0 3px #8170dc17
+      }
+
+      .field textarea {
+         min-height: 82px;
+         resize: vertical
+      }
+
+      .help {
+         font-size: 10px;
+         color: #999bad
+      }
+
+      .form-actions {
+         display: flex;
+         gap: 9px;
+         flex-wrap: wrap;
+         margin-top: 17px
+      }
+
+      .quill-wrap .ql-toolbar {
+         border-radius: 9px 9px 0 0;
+         border-color: #e5e6f0
+      }
+
+      .quill-wrap .ql-container {
+         border-radius: 0 0 9px 9px;
+         border-color: #e5e6f0;
+         min-height: 145px
+      }
+
+      .course-toolbar {
+         display: flex;
+         align-items: center;
+         gap: 10px;
+         flex-wrap: wrap;
+         margin-bottom: 15px
+      }
+
+      .course-toolbar input,
+      .course-toolbar select {
+         border: 1px solid var(--line);
+         background: #fff;
+         border-radius: 9px;
+         padding: 10px 12px;
+         color: var(--ink)
+      }
+
+      .course-grid {
+         display: grid;
+         grid-template-columns: repeat(2, minmax(0, 1fr));
+         gap: 14px
+      }
+
+      .sadhna-card {
+         border: 1px solid #ececf4;
+         border-radius: 13px;
+         overflow: hidden;
+         background: #fff;
+         display: flex;
+         flex-direction: column;
+         min-width: 0
+      }
+
+      .card-youtube {
+         height: 155px;
+         background: #f1f1f8;
+         overflow: hidden
+      }
+
+      .card-youtube img {
+         width: 100%;
+         height: 100%;
+         object-fit: cover
+      }
+
+      .card-content {
+         padding: 15px;
+         flex: 1;
+         min-width: 0
+      }
+
+      .card-top {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         gap: 7px;
+         margin-bottom: 10px
+      }
+
+      .category-badge,
+      .duration,
+      .sub-badge {
+         display: inline-flex;
+         align-items: center;
+         border-radius: 99px;
+         padding: 5px 8px;
+         font-size: 10px;
+         background: #efedff;
+         color: #695bc1
+      }
+
+      .duration {
+         background: #e7f5fb;
+         color: #348eb6
+      }
+
+      .card-title {
+         font-size: 16px;
+         margin: 0 0 10px;
+         line-height: 1.45;
+         overflow-wrap: anywhere
+      }
+
+      .card-description {
+         font-size: 12px;
+         line-height: 1.7;
+         color: #666980;
+         overflow-wrap: anywhere
+      }
+
+      .card-description img {
+         max-width: 100%
+      }
+
+      .card-description a {
+         color: #5c68c8
+      }
+
+      .card-fee {
+         font-size: 13px;
+         font-weight: 800;
+         margin: 12px 0;
+         color: #3a9d83
+      }
+
+      .card-meta {
+         display: flex;
+         flex-wrap: wrap;
+         gap: 6px;
+         margin: 10px 0
+      }
+
+      .card-link {
+         font-size: 10px;
+         color: #7b69dc;
+         overflow-wrap: anywhere;
+         margin-top: 9px
+      }
+
+      .youtube-links {
+         display: flex;
+         gap: 7px;
+         flex-wrap: wrap;
+         margin-top: 10px
+      }
+
+      .youtube-link {
+         font-size: 10px;
+         text-decoration: none;
+         border-radius: 7px;
+         padding: 7px 9px;
+         background: #fff0f2;
+         color: #c8465e
+      }
+
+      .btn-channel {
+         background: #edf5ff;
+         color: #4674b6
+      }
+
+      .card-actions {
+         display: flex;
+         gap: 7px;
+         flex-wrap: wrap;
+         padding: 12px 14px;
+         border-top: 1px solid #f0f0f6;
+         background: #fcfcff
+      }
+
+      .card-action-btn {
+         border: 1px solid var(--line);
+         background: white;
+         color: #65677b;
+         border-radius: 7px;
+         padding: 7px 9px;
+         font-size: 10px;
+         text-decoration: none
+      }
+
+      .btn-edit {
+         color: #685bc2;
+         background: #f2efff
+      }
+
+      .btn-delete {
+         color: #cf4c68;
+         background: #fff0f2
+      }
+
+      .empty-state {
+         padding: 35px 15px;
+         text-align: center;
+         color: #999bad;
+         grid-column: 1/-1
+      }
+
+      .empty-state i {
+         font-size: 25px;
+         margin-bottom: 10px
+      }
+
+      .empty-state p {
+         margin: 8px 0
+      }
+
+      .category-layout {
+         display: grid;
+         grid-template-columns: minmax(260px, .75fr) minmax(0, 1.25fr);
+         gap: 16px
+      }
+
+      .category-item {
+         border: 1px solid #ececf4;
+         border-radius: 12px;
+         padding: 14px;
+         margin-bottom: 10px;
+         background: #fff
+      }
+
+      .category-item-top {
+         display: flex;
+         justify-content: space-between;
+         align-items: flex-start;
+         gap: 10px
+      }
+
+      .category-item-name {
+         font-size: 13px;
+         font-weight: 800;
+         margin: 0 0 5px
+      }
+
+      .category-item-slug {
+         font-size: 10px;
+         color: #a0a2b1;
+         overflow-wrap: anywhere
+      }
+
+      .category-item-actions {
+         display: flex;
+         gap: 5px
+      }
+
+      .small-action {
+         border: 0;
+         border-radius: 7px;
+         padding: 7px 8px;
+         background: #f1efff;
+         color: #6b5cc5
+      }
+
+      .small-action.delete {
+         background: #fff0f2;
+         color: #cf4c68
+      }
+
+      .subcategory-area {
+         border-top: 1px solid #f0f0f6;
+         margin-top: 12px;
+         padding-top: 11px
+      }
+
+      .subcategory-title {
+         font-size: 9px;
+         letter-spacing: .1em;
+         color: #9a9caf;
+         font-weight: 800;
+         margin: 0 0 9px
+      }
+
+      .subcategory-list {
+         display: flex;
+         gap: 6px;
+         flex-wrap: wrap;
+         margin-bottom: 10px
+      }
+
+      .subcategory-chip {
+         display: inline-flex;
+         align-items: center;
+         gap: 6px;
+         background: #f2f3fa;
+         border-radius: 7px;
+         padding: 5px 6px 5px 8px;
+         font-size: 10px;
+         color: #6d7084
+      }
+
+      .subcategory-chip button {
+         border: 0;
+         background: transparent;
+         color: #85889b;
+         padding: 0 2px
+      }
+
+      .add-subcategory-row {
+         display: flex;
+         gap: 7px
+      }
+
+      .add-subcategory-row input {
+         font-size: 11px;
+         padding: 8px 10px
+      }
+
+      .add-subcategory-btn {
+         border: 0;
+         background: #e9f6fb;
+         color: #3694ba;
+         border-radius: 8px;
+         padding: 0 12px
+      }
+
+      .notice {
+         font-size: 11px;
+         color: #8c8ea0;
+         line-height: 1.6
+      }
+
+      .toast {
+         position: fixed;
+         right: 22px;
+         bottom: 22px;
+         background: #292a38;
+         color: #fff;
+         border-radius: 10px;
+         padding: 12px 16px;
+         box-shadow: 0 10px 30px #0002;
+         display: none;
+         z-index: 90;
+         max-width: min(400px, 90vw)
+      }
+
+      .mobile-toggle {
+         display: none
+      }
+
+      .login-screen {
+         min-height: 100vh;
+         display: grid;
+         place-items: center;
+         padding: 20px;
+         background: radial-gradient(circle at 20% 10%, #dceef6, transparent 35%), radial-gradient(circle at 90% 90%, #e5defb, transparent 35%), #f6f7fc
+      }
+
+      .login-card {
+         width: min(420px, 100%);
+         padding: 30px;
+         background: white;
+         border: 1px solid var(--line);
+         border-radius: 20px;
+         box-shadow: 0 20px 70px #24254f12
+      }
+
+      .login-brand {
+         display: flex;
+         gap: 12px;
+         align-items: center;
+         margin-bottom: 23px
+      }
+
+      .login-brand .brand-mark {
+         color: white
+      }
+
+      .login-card h1 {
+         font-size: 23px;
+         margin: 0 0 8px
+      }
+
+      .login-card p {
+         font-size: 12px;
+         color: var(--muted);
+         line-height: 1.6;
+         margin: 0 0 20px
+      }
+
+      .login-card .field {
+         margin-bottom: 13px
+      }
+
+      .login-error {
+         font-size: 11px;
+         color: #c8465e;
+         margin-top: 10px;
+         line-height: 1.5
+      }
+
+      .login-note {
+         font-size: 10px;
+         color: #999bad;
+         margin-top: 16px;
+         line-height: 1.6
+      }
+
+      @media(max-width:1100px) {
+         .app {
+            grid-template-columns: 220px minmax(0, 1fr)
+         }
+
+         .main {
+            padding: 22px
+         }
+
+         .stats {
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+         }
+
+         .content-grid {
+            grid-template-columns: minmax(0, 1.2fr) minmax(240px, 1fr)
+         }
+
+         .course-grid {
+            grid-template-columns: 1fr
+         }
+      }
+
+      @media(max-width:780px) {
+         .app {
+            display: block
+         }
+
+         .sidebar {
+            position: fixed;
+            z-index: 30;
+            left: -260px;
+            top: 0;
+            bottom: 0;
+            width: 248px;
+            min-height: 100vh;
+            transition: left .25s;
+            box-shadow: 12px 0 30px #1112
+         }
+
+         .sidebar.open {
+            left: 0
+         }
+
+         .main {
+            padding: 18px 14px
+         }
+
+         .mobile-toggle {
+            display: inline-flex
+         }
+
+         .topbar {
+            align-items: flex-start;
+            margin-bottom: 20px
+         }
+
+         .top-actions {
+            gap: 7px
+         }
+
+         .search {
+            width: 40px;
+            padding: 11px;
+            overflow: hidden
+         }
+
+         .search:focus-within {
+            width: 160px
+         }
+
+         .search input {
+            width: 100px
+         }
+
+         .page-title {
+            font-size: 21px
+         }
+
+         .content-grid,
+         .category-layout {
+            grid-template-columns: 1fr
+         }
+
+         .weather-card {
+            min-height: 270px
+         }
+
+         .welcome {
+            align-items: flex-start
+         }
+
+         .date-chip {
+            font-size: 10px
+         }
+
+         .stats {
+            gap: 10px
+         }
+
+         .stat {
+            padding: 14px
+         }
+
+         .stat-value {
+            font-size: 23px
+         }
+
+         .panel {
+            padding: 15px
+         }
+
+         .form-grid {
+            grid-template-columns: 1fr
+         }
+
+         .field.full {
+            grid-column: auto
+         }
+
+         .course-grid {
+            grid-template-columns: 1fr
+         }
+      }
+
+      @media(max-width:390px) {
+         .stats {
+            grid-template-columns: 1fr 1fr
+         }
+
+         .stat-top {
+            font-size: 10px
+         }
+
+         .stat-icon {
+            width: 30px;
+            height: 30px
+         }
+
+         .stat-value {
+            font-size: 21px
+         }
+
+         .date-chip {
+            display: none
+         }
+
+         .page-title {
+            font-size: 19px
+         }
+      }
+   </style>
+</head>
+
+<body>
+   <section class="login-screen" id="login-section">
+      <form class="login-card" id="login-form">
+         <div class="login-brand">
+            <div class="brand-mark"><i class="fa-solid fa-om"></i></div>
+            <div><b>CG GRAMIN SADHNA KENDRA</b>
+               <div class="help">ADMINISTRATION PORTAL</div>
+            </div>
+         </div>
+         <h1>Welcome back</h1>
+         <p>Sign in with your existing Firebase admin account to manage courses, categories and website content.</p>
+         <div class="field"><label for="login-email">Email address</label><input id="login-email" type="email"
+               autocomplete="username" required placeholder="admin@example.com"></div>
+         <div class="field"><label for="login-password">Password</label><input id="login-password" type="password"
+               autocomplete="current-password" required placeholder="Enter your password"></div><button
+            class="btn btn-primary" id="login-submit" type="submit" style="width:100%;padding:12px"><i
+               class="fa-solid fa-right-to-bracket"></i> Sign in securely</button>
+         <div id="login-error" class="login-error" role="alert"></div>
+         <div class="login-note">Access is controlled by Firebase Authentication and Firestore security rules. Do not
+            share your admin password.</div>
+      </form>
+   </section>
+   <div class="app hidden" id="admin-dashboard">
+      <aside class="sidebar" id="sidebar">
+         <div class="brand">
+            <div class="brand-mark"><i class="fa-solid fa-om"></i></div>
+            <div class="brand-name">CG GRAMIN SADHNA<small>ADMINISTRATION PORTAL</small></div>
+         </div>
+         <div>
+            <div class="nav-label">WORKSPACE</div>
+            <nav class="nav" id="nav"><button class="active" data-section="overview"><i class="fa-solid fa-grid-2"></i>
+                  Dashboard</button><button data-section="courses"><i class="fa-solid fa-book-open"></i> Courses &
+                  Sadhna</button><button data-section="categories"><i class="fa-solid fa-layer-group"></i>
+                  Categories</button><button data-section="media"><i class="fa-brands fa-youtube"></i> Video &
+                  Media</button></nav>
+         </div>
+         <div>
+            <div class="nav-label">WEBSITE</div>
+            <nav class="nav"><button data-action="website"><i class="fa-solid fa-arrow-up-right-from-square"></i> View
+                  Website</button><button data-action="logout"><i class="fa-solid fa-right-from-bracket"></i> Sign
+                  out</button></nav>
+         </div>
+         <div class="sidebar-bottom">
+            <div class="profile">
+               <div class="avatar">CG</div>
+               <div><strong id="sidebar-user">Website Administrator</strong><small>Firebase authenticated</small></div>
+            </div>
+         </div>
+      </aside>
+      <main class="main">
+         <header class="topbar">
+            <div style="display:flex;gap:12px;align-items:center"><button class="btn btn-line mobile-toggle"
+                  id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+               <div>
+                  <div class="crumb">Workspace / <span id="crumbCurrent">Dashboard</span></div>
+                  <h1 class="page-title" id="pageTitle">Dashboard Overview</h1>
+               </div>
+            </div>
+            <div class="top-actions"><label class="search"><i class="fa-solid fa-magnifying-glass"></i><input
+                     id="globalSearch" placeholder="Search sections..."></label><button class="btn btn-line"
+                  data-action="website" title="View public website"><i class="fa-solid fa-globe"></i></button><button
+                  class="btn btn-line" id="logoutTop" title="Sign out"><i
+                     class="fa-solid fa-arrow-right-from-bracket"></i></button></div>
+         </header>
+         <section class="section active" id="overview">
+            <div class="welcome">
+               <div>
+                  <h2>नमस्ते, आपका स्वागत है 🙏</h2>
+                  <p>Manage your Sadhna content and monitor your website from one place.</p>
+               </div>
+               <div class="date-chip"><i class="fa-regular fa-calendar"></i> <span id="todayDate"></span></div>
+            </div>
+            <div class="stats">
+               <article class="card stat">
+                  <div class="stat-top">Total Courses <span class="stat-icon ic-purple"><i
+                           class="fa-solid fa-book-open"></i></span></div>
+                  <div class="stat-value" id="statCourses">—</div>
+                  <div class="stat-foot">Firestore course records</div>
+               </article>
+               <article class="card stat">
+                  <div class="stat-top">Free Content <span class="stat-icon ic-blue"><i
+                           class="fa-solid fa-gift"></i></span></div>
+                  <div class="stat-value" id="statFree">—</div>
+                  <div class="stat-foot">Free mantras and methods</div>
+               </article>
+               <article class="card stat">
+                  <div class="stat-top">Paid Sadhna <span class="stat-icon ic-cyan"><i
+                           class="fa-solid fa-graduation-cap"></i></span></div>
+                  <div class="stat-value" id="statPaid">—</div>
+                  <div class="stat-foot">Paid course records</div>
+               </article>
+               <article class="card stat">
+                  <div class="stat-top">Categories <span class="stat-icon ic-pink"><i
+                           class="fa-solid fa-layer-group"></i></span></div>
+                  <div class="stat-value" id="statCategories">—</div>
+                  <div class="stat-foot">Main category records</div>
+               </article>
+            </div>
+            <div class="content-grid">
+               <article class="card panel">
+                  <div class="panel-head">
+                     <div>
+                        <h3>Content Overview</h3>
+                        <p>Distribution of current course records</p>
+                     </div><button class="btn btn-line" data-section-link="courses">Manage content</button>
+                  </div>
+                  <div style="display:flex;gap:20px;flex-wrap:wrap;margin:12px 0 8px"><span
+                        style="font-size:11px;color:#77798e"><i style="color:#7b69dc" class="fa-solid fa-circle"></i>
+                        Paid <b id="chartPaid">0</b></span><span style="font-size:11px;color:#77798e"><i
+                           style="color:#53b9cc" class="fa-solid fa-circle"></i> Free <b id="chartFree">0</b></span>
+                  </div>
+                  <div class="chart-area">
+                     <div class="chart-grid">
+                        <div class="grid-line"></div>
+                        <div class="grid-line"></div>
+                        <div class="grid-line"></div>
+                        <div class="grid-line"></div>
+                     </div><svg class="chart-svg" viewBox="0 0 500 155" preserveAspectRatio="none"
+                        aria-label="Course distribution chart">
+                        <defs>
+                           <linearGradient id="paidGrad" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0" stop-color="#8170dc" stop-opacity=".34" />
+                              <stop offset="1" stop-color="#8170dc" stop-opacity=".02" />
+                           </linearGradient>
+                        </defs>
+                        <path id="paidArea" d="M0 145 L500 145 L500 145 Z" fill="url(#paidGrad)" />
+                        <path id="paidLine" d="M0 145 L500 145" fill="none" stroke="#8170dc" stroke-width="3"
+                           stroke-linecap="round" />
+                        <path id="freeArea" d="M0 145 L500 145 L500 145 Z" fill="#53b9cc20" />
+                        <path id="freeLine" d="M0 145 L500 145" fill="none" stroke="#53b9cc" stroke-width="3"
+                           stroke-linecap="round" />
+                     </svg>
+                     <div class="chart-labels">
+                        <span>Firestore</span><span>Free</span><span>Paid</span><span>Categories</span></div>
+                  </div>
+                  <p class="notice">This chart reflects live course counts, not Google Analytics traffic.</p>
+               </article>
+               <article class="card weather-card">
+                  <div class="weather-top"><span><i class="fa-solid fa-cloud-sun"></i> LIVE WEATHER</span><button
+                        id="refreshWeather"><i class="fa-solid fa-rotate"></i> Refresh</button></div>
+                  <div class="weather-place">Bilaspur, Chhattisgarh · India</div>
+                  <div class="weather-main">
+                     <div>
+                        <div class="temperature" id="weatherTemp">--°C</div>
+                        <div class="weather-desc" id="weatherDesc">Fetching current weather…</div>
+                     </div>
+                     <div class="weather-icon" id="weatherIcon"><i class="fa-solid fa-cloud-sun"></i></div>
+                  </div>
+                  <div class="weather-meta">
+                     <div><small><i class="fa-solid fa-droplet"></i> Humidity</small><strong
+                           id="weatherHumidity">--%</strong></div>
+                     <div><small><i class="fa-solid fa-wind"></i> Wind speed</small><strong id="weatherWind">--
+                           km/h</strong></div>
+                  </div><a class="weather-credit" href="https://open-meteo.com/" target="_blank"
+                     rel="noopener noreferrer">Weather data by Open-Meteo.com</a>
+               </article>
+            </div>
+            <div class="content-grid">
+               <article class="card panel">
+                  <div class="panel-head">
+                     <div>
+                        <h3>Recent Content</h3>
+                        <p>Latest items in your course collection</p>
+                     </div><button class="btn btn-line" data-section-link="courses">View all</button>
+                  </div>
+                  <div id="recent-courses" class="activity-list">
+                     <p class="notice">Loading Firestore records…</p>
+                  </div>
+               </article>
+               <article class="card panel">
+                  <div class="panel-head">
+                     <div>
+                        <h3>Quick Actions</h3>
+                        <p>Jump to a management area</p>
+                     </div>
+                  </div>
+                  <div class="quick-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button
+                        class="btn btn-soft" data-section-link="courses"><i class="fa-solid fa-circle-plus"></i> Manage
+                        Courses</button><button class="btn btn-line" data-section-link="categories"><i
+                           class="fa-solid fa-sitemap"></i> Categories</button><button class="btn btn-line"
+                        data-section-link="media"><i class="fa-brands fa-youtube"></i> Video Library</button><button
+                        class="btn btn-line" data-action="website"><i class="fa-solid fa-globe"></i> View
+                        Website</button></div>
+                  <p class="notice">Cross-posting to Instagram/Facebook requires a configured secure backend; this
+                     dashboard does not expose Meta access tokens in the browser.</p>
+               </article>
+            </div>
+         </section>
+         <section class="section" id="courses">
+            <article class="card panel" style="margin-bottom:16px">
+               <div class="panel-head">
+                  <div>
+                     <h3 id="form-heading">Add New Sadhna Details</h3>
+                     <p>Existing Firestore schema: <code>courses</code> collection</p>
+                  </div><span class="category-badge" id="editingBadge">CREATE MODE</span>
+               </div>
+               <form id="sadhna-form">
+                  <div class="form-grid">
+                     <div class="field"><label for="contentType">Content Type *</label><select id="contentType"
+                           required>
+                           <option value="paid">Paid Sadhna</option>
+                           <option value="free">Free Mantra / Vidhi</option>
+                        </select></div>
+                     <div class="field"><label for="title" id="title-label-text">Sadhna Title *</label><input id="title"
+                           required maxlength="180" placeholder="Enter title"></div>
+                     <div class="field"><label for="courseCategory">Main Category *</label><select id="courseCategory"
+                           required>
+                           <option value="">Loading categories…</option>
+                        </select></div>
+                     <div class="field"><label for="subCategory">Sub Category</label><select id="subCategory">
+                           <option value="">Select Category First</option>
+                        </select></div>
+                     <div class="field"><label for="duration">Duration</label><input id="duration"
+                           placeholder="e.g. 7 days"></div>
+                     <div class="field"><label for="fee">Fee (₹) *</label><input id="fee" type="number" min="0" step="1"
+                           placeholder="e.g. 501"></div>
+                     <div class="field full"><label for="features" id="features-label-text">Key Points</label><input
+                           id="features" placeholder="Comma-separated: Point 1, Point 2, Point 3"><small
+                           class="help">Free content can use this field for method/vidhi points, separated by
+                           commas.</small></div>
+                     <div class="field full"><label>Description (rich text)</label>
+                        <div class="quill-wrap">
+                           <div id="description-editor"></div>
+                        </div><small class="help">Bold, headings, lists, links and other Quill formatting are saved as
+                           HTML.</small>
+                     </div>
+                     <div class="field"><label for="youtubeChannelUrl">YouTube Channel URL</label><input
+                           id="youtubeChannelUrl" type="url" placeholder="https://www.youtube.com/@channel"></div>
+                     <div class="field"><label for="youtubeVideoUrl">YouTube Video URL</label><input
+                           id="youtubeVideoUrl" type="url" placeholder="https://youtu.be/..."></div>
+                     <div class="field full hidden" id="youtube-preview">
+                        <div style="display:flex;gap:12px;align-items:center"><img id="youtube-preview-image"
+                              alt="YouTube thumbnail preview"
+                              style="width:150px;aspect-ratio:16/9;object-fit:cover;border-radius:9px"><span
+                              id="youtube-preview-info" class="help"></span></div>
+                     </div>
+                     <div class="field"><label for="seoTitle">SEO Title</label><input id="seoTitle" maxlength="70"
+                           placeholder="Auto-generated from title"></div>
+                     <div class="field"><label for="seoKeywords">SEO Keywords</label><input id="seoKeywords"
+                           placeholder="keyword 1, keyword 2"></div>
+                     <div class="field full"><label for="seoDescription">SEO Description</label><textarea
+                           id="seoDescription" maxlength="300" placeholder="Short search result description"></textarea>
+                     </div>
+                  </div>
+                  <div class="form-actions"><button class="btn btn-primary" id="submit-btn" type="submit"><i
+                           class="fa-solid fa-plus"></i> Add Sadhna</button><button class="btn btn-line" type="button"
+                        id="reset-form-btn">Reset form</button></div>
+               </form>
+            </article>
+            <article class="card panel">
+               <div class="panel-head">
+                  <div>
+                     <h3>All Courses & Sadhna</h3>
+                     <p>Live records from Firestore, with search and filters</p>
+                  </div><span class="category-badge" id="courseCountBadge">0 records</span>
+               </div>
+               <div class="course-toolbar"><input id="courseSearch" placeholder="Search title or description…"
+                     style="flex:1;min-width:180px"><select id="courseTypeFilter">
+                     <option value="all">All content types</option>
+                     <option value="free">Free</option>
+                     <option value="paid">Paid</option>
+                  </select><select id="courseCategoryFilter">
+                     <option value="all">All categories</option>
+                  </select></div>
+               <div id="admin-cards-container" class="course-grid">
+                  <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i>
+                     <p>Loading courses…</p>
+                  </div>
+               </div>
+            </article>
+         </section>
+         <section class="section" id="categories">
+            <div class="category-layout">
+               <article class="card panel">
+                  <div class="panel-head">
+                     <div>
+                        <h3 id="category-form-heading">Add Category</h3>
+                        <p>Categories are stored in the existing Firestore collection.</p>
+                     </div>
+                  </div>
+                  <form id="category-form">
+                     <div class="field" style="margin-bottom:13px"><label for="categoryName">Category name
+                           *</label><input id="categoryName" required maxlength="100" placeholder="e.g. मंत्र साधना">
+                     </div>
+                     <div class="field"><label for="categorySlug">Slug</label><input id="categorySlug"
+                           placeholder="Auto-generated if empty"></div>
+                     <div class="form-actions"><button class="btn btn-primary" id="category-submit-btn" type="submit"><i
+                              class="fa-solid fa-plus"></i> Add Category</button><button class="btn btn-line"
+                           id="category-reset-btn" type="button">Reset</button></div>
+                  </form>
+                  <p class="notice">Deleting a category does not automatically delete its courses. Reassign courses
+                     before deleting a category that is in use.</p>
+               </article>
+               <article class="card panel">
+                  <div class="panel-head">
+                     <div>
+                        <h3>Category Library</h3>
+                        <p>Edit categories and manage their subcategories.</p>
+                     </div><span class="category-badge" id="categoryCountBadge">0 categories</span>
+                  </div>
+                  <div id="category-list">
+                     <div class="empty-state">Loading categories…</div>
+                  </div>
+               </article>
+            </div>
+         </section>
+         <section class="section" id="media">
+            <article class="card panel">
+               <div class="panel-head">
+                  <div>
+                     <h3>Video & Media Library</h3>
+                     <p>Videos are derived from the YouTube fields on course records.</p>
+                  </div><span class="category-badge" id="mediaCountBadge">0 videos</span>
+               </div>
+               <div id="media-list" class="course-grid"></div>
+               <p class="notice">YouTube thumbnails are loaded from YouTube's public thumbnail endpoint. If you later
+                  add file uploads, use Firebase Storage and appropriate security rules.</p>
+            </article>
+         </section>
+      </main>
+   </div>
+   <div class="toast" id="toast" role="status"></div>
+   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.6/purify.min.js"></script>
+   <script>
+      /* =========================================================
+         FIREBASE CONFIG — reused from your existing admin script
+      ========================================================= */
+      const firebaseConfig = { apiKey: "AIzaSyC7wuMU8_SQfk3CK3A-GhUo3tlsqcGjbgU", authDomain: "cggraminsadhnakendra.firebaseapp.com", projectId: "cggraminsadhnakendra", storageBucket: "cggraminsadhnakendra.firebasestorage.app", messagingSenderId: "1077712453430", appId: "1:1077712453430:web:3f0834c741111d87107d97", measurementId: "G-B14NQGHEQG" };
+      if (!firebase.apps.length) firebase.initializeApp(firebaseConfig); const auth = firebase.auth(), db = firebase.firestore();
+      let editingDocId = null, editingCategoryId = null, categoriesData = [], coursesData = [], descriptionQuill = null, coursesUnsub = null, categoriesUnsub = null;
+      const SITE_URL = "https://cggraminsadhnakendra.web.app"; const $ = id => document.getElementById(id);
+      function toast(message) { const el = $("toast"); el.textContent = message; el.style.display = "block"; clearTimeout(window.__toastTimer); window.__toastTimer = setTimeout(() => el.style.display = "none", 3500) }
+      function showSection(name) { const map = { overview: ["Dashboard Overview", "Dashboard"], courses: ["Courses & Sadhna", "Courses & Sadhna"], categories: ["Category Management", "Categories"], media: ["Video & Media", "Video & Media"] }; if (!map[name]) return; document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === name)); document.querySelectorAll("[data-section]").forEach(b => b.classList.toggle("active", b.dataset.section === name)); $("pageTitle").textContent = map[name][0]; $("crumbCurrent").textContent = map[name][1]; $("sidebar").classList.remove("open"); if (name === "courses") renderCourses(); if (name === "media") renderMedia(); window.scrollTo({ top: 0, behavior: "smooth" }) }
+      document.querySelectorAll("[data-section]").forEach(b => b.addEventListener("click", () => showSection(b.dataset.section))); document.querySelectorAll("[data-section-link]").forEach(b => b.addEventListener("click", () => showSection(b.dataset.sectionLink))); $("menuBtn").addEventListener("click", () => $("sidebar").classList.toggle("open")); document.querySelectorAll('[data-action="website"]').forEach(b => b.addEventListener("click", () => window.open(SITE_URL, "_blank", "noopener,noreferrer"))); document.querySelectorAll('[data-action="logout"],#logoutTop').forEach(b => b.addEventListener("click", handleLogout)); $("todayDate").textContent = new Intl.DateTimeFormat("en-IN", { day: "2-digit", month: "short", year: "numeric" }).format(new Date());
+      function slugify(text) { return String(text || "").trim().toLowerCase().replace(/[^\w\u0900-\u097F\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-").substring(0, 70).replace(/^-+|-+$/g, "") || "category" }
+      function escapeHtml(value) { return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;") }
+      function htmlToPlainText(html) { const temp = document.createElement("div"); temp.innerHTML = String(html || ""); return (temp.textContent || temp.innerText || "").replace(/\s+/g, " ").trim() }
+      function initializeDescriptionEditor() { if (descriptionQuill || !$("description-editor")) return; descriptionQuill = new Quill("#description-editor", { theme: "snow", placeholder: "Write your Sadhna description…", modules: { toolbar: [["bold", "italic", "underline"], [{ header: [1, 2, 3, false] }], [{ list: "ordered" }, { list: "bullet" }], ["blockquote"], ["link"], ["clean"]] } }); descriptionQuill.on("text-change", generateSEOIfEmpty) }
+      function getDescriptionHTML() { if (!descriptionQuill) return ""; const h = descriptionQuill.root.innerHTML.trim(); return h === "<p><br></p>" || h === "<p></p>" ? "" : h }
+      function setDescriptionHTML(value) { if (!descriptionQuill) return; const text = String(value || ""); if (!text) { descriptionQuill.setText(""); return } if (/<([a-z][\s\S]*?)>/i.test(text)) descriptionQuill.root.innerHTML = DOMPurify.sanitize(text); else descriptionQuill.setText(text) }
+      function getDescriptionPlainText() { return descriptionQuill ? descriptionQuill.getText().replace(/\s+/g, " ").trim() : "" }
+      function generateSEOIfEmpty() { const title = $("title")?.value.trim() || "", desc = getDescriptionPlainText(); if (title && $("seoTitle") && !$("seoTitle").value.trim()) $("seoTitle").value = title + " | CG Gramin Sadhna Kendra"; if (desc && $("seoDescription") && !$("seoDescription").value.trim()) $("seoDescription").value = desc.substring(0, 155) }
+      function updateContentTypeUI() { const type = $("contentType")?.value || "paid"; if ($("title-label-text")) $("title-label-text").textContent = type === "free" ? "Mantra Title *" : "Sadhna Title *"; if ($("features-label-text")) $("features-label-text").textContent = type === "free" ? "Method / Vidhi points" : "Key Points"; if ($("fee")) { if (type === "free") $("fee").value = "0"; $("fee").required = type !== "free"; $("fee").disabled = type === "free" } }
+      function getYouTubeVideoId(url) { if (!url) return ""; try { const p = new URL(url), h = p.hostname.toLowerCase(); if (["youtube.com", "www.youtube.com", "m.youtube.com", "youtube-nocookie.com"].includes(h)) { const v = p.searchParams.get("v"); if (v) return v; const m = p.pathname.match(/^\/(?:shorts|embed|live)\/([^/?]+)/); if (m) return m[1] } if (h === "youtu.be") return p.pathname.split("/").filter(Boolean)[0] || "" } catch (e) { } return "" }
+      function getYouTubeThumbnail(url) { const id = getYouTubeVideoId(url); return id ? "https://img.youtube.com/vi/" + id + "/hqdefault.jpg" : "" }
+      function updateYouTubePreview() { const url = $("youtubeVideoUrl")?.value.trim() || "", thumb = getYouTubeThumbnail(url), box = $("youtube-preview"); if (!box) return; box.classList.toggle("hidden", !thumb); $("youtube-preview-image").src = thumb; $("youtube-preview-info").textContent = thumb ? "YouTube thumbnail detected successfully." : "" }
+      function populateCategorySelect(selectedId = null) { const sel = $("courseCategory"); if (!sel) return; const current = selectedId || sel.value; sel.innerHTML = ""; const d = new Option(categoriesData.length ? "Select Category" : "No categories available", ""); sel.add(d); categoriesData.forEach(c => sel.add(new Option(c.name, c.id))); if (current && categoriesData.some(c => c.id === current)) sel.value = current; const filter = $("courseCategoryFilter"); if (filter) { const fcur = filter.value || "all"; filter.innerHTML = ""; filter.add(new Option("All categories", "all")); categoriesData.forEach(c => filter.add(new Option(c.name, c.id))); filter.value = categoriesData.some(c => c.id === fcur) ? fcur : "all" } }
+      function updateSubCategoryUI(selectedSub = null) { const sel = $("subCategory"), cid = $("courseCategory")?.value || ""; if (!sel) return; sel.innerHTML = ""; if (!cid) { sel.add(new Option("Select Category First", "")); return } const c = categoriesData.find(x => x.id === cid); if (!c || !c.subCategories?.length) { sel.add(new Option("No Sub Category Available", "")); return } sel.add(new Option("Select Sub Category", "")); c.subCategories.forEach(s => sel.add(new Option(s, s))); if (selectedSub && c.subCategories.includes(selectedSub)) sel.value = selectedSub }
+      function loadCategories() { if (categoriesUnsub) categoriesUnsub(); categoriesUnsub = db.collection("categories").orderBy("createdAt", "asc").onSnapshot(snap => { categoriesData = snap.docs.map(d => { const x = d.data() || {}; return { id: d.id, name: x.name || "", slug: x.slug || "", subCategories: Array.isArray(x.subCategories) ? x.subCategories : [] } }); renderCategoryManagement(); populateCategorySelect(); updateSubCategoryUI(); $("statCategories").textContent = categoriesData.length; $("categoryCountBadge").textContent = categoriesData.length + " categories"; renderStats() }, err => { console.error("Category loading error", err); $("category-list").innerHTML = '<p class="notice">Could not load categories: ' + escapeHtml(err.message) + "</p>"; toast("Category loading failed. Check Firestore rules.") }) }
+      async function handleCategorySubmit(e) { e.preventDefault(); const name = $("categoryName").value.trim(); let slug = slugify($("categorySlug").value.trim() || name); if (!name) return toast("Please enter category name."); if (categoriesData.some(c => c.id !== editingCategoryId && (c.name.toLowerCase() === name.toLowerCase() || c.slug.toLowerCase() === slug.toLowerCase()))) return toast("This category name or slug already exists."); try { if (editingCategoryId) { await db.collection("categories").doc(editingCategoryId).update({ name, slug, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); toast("Category updated successfully.") } else { await db.collection("categories").add({ name, slug, subCategories: [], createdAt: firebase.firestore.FieldValue.serverTimestamp(), updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); toast("Category added successfully.") } resetCategoryForm() } catch (err) { console.error(err); toast("Could not save category: " + err.message) } }
+      function resetCategoryForm() { $("category-form").reset(); editingCategoryId = null; $("category-form-heading").textContent = "Add Category"; $("category-submit-btn").innerHTML = '<i class="fa-solid fa-plus"></i> Add Category' }
+      function editCategory(id) { const c = categoriesData.find(x => x.id === id); if (!c) return; editingCategoryId = id; $("categoryName").value = c.name; $("categorySlug").value = c.slug; $("category-form-heading").textContent = "Edit Category"; $("category-submit-btn").innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Update Category'; showSection("categories"); $("categoryName").focus() }
+      async function deleteCategory(id) { const c = categoriesData.find(x => x.id === id); if (!c) return; try { const used = await db.collection("courses").where("courseCategory", "==", id).limit(1).get(); let msg = 'Delete category “' + c.name + '”?'; if (!used.empty) msg += '\n\nWarning: at least one course uses this category. Deleting it will not delete those courses.'; if (!confirm(msg)) return; await db.collection("categories").doc(id).delete(); toast("Category deleted.") } catch (e) { console.error(e); toast("Could not delete category: " + e.message) } }
+      async function addSubCategory(categoryId, inputId) { const input = $(inputId), name = input?.value.trim() || "", c = categoriesData.find(x => x.id === categoryId); if (!c) return; if (!name) return toast("Enter a subcategory name."); if (c.subCategories.some(s => s.toLowerCase() === name.toLowerCase())) return toast("Subcategory already exists."); try { await db.collection("categories").doc(categoryId).update({ subCategories: [...c.subCategories, name], updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); if (input) input.value = ""; toast("Subcategory added.") } catch (e) { console.error(e); toast("Could not add subcategory: " + e.message) } }
+      async function editSubCategory(categoryId, index) { const c = categoriesData.find(x => x.id === categoryId); if (!c) return; const next = prompt("Edit subcategory:", c.subCategories[index]); if (next === null) return; const name = next.trim(); if (!name) return toast("Subcategory cannot be empty."); if (c.subCategories.some((s, i) => i !== index && s.toLowerCase() === name.toLowerCase())) return toast("Subcategory already exists."); const updated = [...c.subCategories]; updated[index] = name; try { await db.collection("categories").doc(categoryId).update({ subCategories: updated, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); toast("Subcategory updated.") } catch (e) { toast("Could not update subcategory: " + e.message) } }
+      async function deleteSubCategory(categoryId, index) { const c = categoriesData.find(x => x.id === categoryId); if (!c) return; const name = c.subCategories[index]; if (!confirm('Delete subcategory “' + name + '”? Existing courses will keep their saved subCategory value.')) return; try { await db.collection("categories").doc(categoryId).update({ subCategories: c.subCategories.filter((_, i) => i !== index), updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); toast("Subcategory deleted.") } catch (e) { toast("Could not delete subcategory: " + e.message) } }
+      function renderCategoryManagement() { const container = $("category-list"); if (!container) return; container.innerHTML = ""; if (!categoriesData.length) { container.innerHTML = '<div class="empty-state"><i class="fa-regular fa-folder-open"></i><p>No categories found in Firebase.</p></div>'; return } categoriesData.forEach(c => { const item = document.createElement("div"); item.className = "category-item"; const top = document.createElement("div"); top.className = "category-item-top"; const info = document.createElement("div"); const h = document.createElement("h4"); h.className = "category-item-name"; h.textContent = c.name; const slug = document.createElement("div"); slug.className = "category-item-slug"; slug.textContent = "/" + c.slug; info.append(h, slug); const actions = document.createElement("div"); actions.className = "category-item-actions"; const edit = document.createElement("button"); edit.className = "small-action"; edit.type = "button"; edit.title = "Edit category"; edit.innerHTML = '<i class="fa-solid fa-pen"></i>'; edit.onclick = () => editCategory(c.id); const del = document.createElement("button"); del.className = "small-action delete"; del.type = "button"; del.title = "Delete category"; del.innerHTML = '<i class="fa-solid fa-trash"></i>'; del.onclick = () => deleteCategory(c.id); actions.append(edit, del); top.append(info, actions); const area = document.createElement("div"); area.className = "subcategory-area"; const title = document.createElement("p"); title.className = "subcategory-title"; title.textContent = "SUB CATEGORIES"; const list = document.createElement("div"); list.className = "subcategory-list"; if (c.subCategories.length) c.subCategories.forEach((sub, i) => { const chip = document.createElement("span"); chip.className = "subcategory-chip"; chip.append(document.createTextNode(sub)); const eb = document.createElement("button"); eb.type = "button"; eb.title = "Edit"; eb.innerHTML = '<i class="fa-solid fa-pen"></i>'; eb.onclick = () => editSubCategory(c.id, i); const dbtn = document.createElement("button"); dbtn.type = "button"; dbtn.title = "Delete"; dbtn.innerHTML = '<i class="fa-solid fa-xmark"></i>'; dbtn.onclick = () => deleteSubCategory(c.id, i); chip.append(eb, dbtn); list.append(chip) }); else { const n = document.createElement("small"); n.className = "help"; n.textContent = "No subcategories yet."; list.append(n) } const row = document.createElement("div"); row.className = "add-subcategory-row"; const input = document.createElement("input"); input.id = "sub-input-" + c.id; input.className = "form-input"; input.placeholder = "Add subcategory…"; input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addSubCategory(c.id, input.id) } }); const add = document.createElement("button"); add.className = "add-subcategory-btn"; add.type = "button"; add.innerHTML = '<i class="fa-solid fa-plus"></i>'; add.onclick = () => addSubCategory(c.id, input.id); row.append(input, add); area.append(title, list, row); item.append(top, area); container.append(item) }) }
+      function renderStats() { const free = coursesData.filter(c => c.contentType === "free").length, paid = coursesData.length - free; $("statCourses").textContent = coursesData.length; $("statFree").textContent = free; $("statPaid").textContent = paid; $("chartPaid").textContent = paid; $("chartFree").textContent = free; const total = Math.max(1, coursesData.length), p = 25 + 110 * paid / total, f = 25 + 110 * free / total; $("paidLine").setAttribute("d", `M0 ${155 - p} C100 ${155 - p},150 ${155 - p},250 ${155 - p} S400 ${155 - p},500 ${155 - p}`); $("paidArea").setAttribute("d", `M0 155 L0 ${155 - p} C100 ${155 - p},150 ${155 - p},250 ${155 - p} S400 ${155 - p},500 ${155 - p} L500 155 Z`); $("freeLine").setAttribute("d", `M0 ${155 - f} C100 ${155 - f},150 ${155 - f},250 ${155 - f} S400 ${155 - f},500 ${155 - f}`); $("freeArea").setAttribute("d", `M0 155 L0 ${155 - f} C100 ${155 - f},150 ${155 - f},250 ${155 - f} S400 ${155 - f},500 ${155 - f} L500 155 Z`) }
+      function loadAdminCards() { if (coursesUnsub) coursesUnsub(); coursesUnsub = db.collection("courses").orderBy("createdAt", "desc").onSnapshot(snap => { coursesData = snap.docs.map(d => ({ id: d.id, ...(d.data() || {}) })); renderStats(); renderCourses(); renderRecent(); renderMedia() }, err => { console.error("Course loading error", err); $("admin-cards-container").innerHTML = '<div class="empty-state"><i class="fa-solid fa-triangle-exclamation"></i><p>Courses could not be loaded.</p><small>' + escapeHtml(err.message) + '</small></div>'; toast("Course loading failed. Check Firestore rules.") }) }
+      function createCourseCard(id, item) { const article = document.createElement("article"); article.className = "sadhna-card"; const thumb = item.youtubeThumbnail || getYouTubeThumbnail(item.youtubeVideoUrl); if (thumb) { const box = document.createElement("div"); box.className = "card-youtube"; const img = document.createElement("img"); img.src = thumb; img.alt = item.title || "YouTube video"; img.loading = "lazy"; img.onerror = () => box.remove(); box.append(img); article.append(box) } const content = document.createElement("div"); content.className = "card-content"; const top = document.createElement("div"); top.className = "card-top"; const badge = document.createElement("span"); badge.className = "category-badge"; badge.textContent = item.contentType === "free" ? "🆓 Free" : (item.courseCategoryName || categoriesData.find(c => c.id === item.courseCategory)?.name || "Uncategorized"); top.append(badge); if (item.duration) { const d = document.createElement("span"); d.className = "duration"; d.textContent = item.duration; top.append(d) } content.append(top); const title = document.createElement("h3"); title.className = "card-title"; title.textContent = item.title || "Untitled"; content.append(title); if (item.subCategory) { const meta = document.createElement("div"); meta.className = "card-meta"; const b = document.createElement("span"); b.className = "sub-badge"; b.textContent = item.subCategory; meta.append(b); content.append(meta) } if (item.description) { const desc = document.createElement("div"); desc.className = "card-description"; desc.innerHTML = DOMPurify.sanitize(String(item.description), { ALLOWED_TAGS: ["p", "br", "strong", "b", "em", "i", "u", "s", "h1", "h2", "h3", "ol", "ul", "li", "blockquote", "a"], ALLOWED_ATTR: ["href", "target", "rel"] }); content.append(desc) } const fee = document.createElement("p"); fee.className = "card-fee"; fee.textContent = item.contentType === "free" ? "Free" : "₹" + (item.fee || "0"); content.append(fee); if (Array.isArray(item.features) && item.features.length) { const points = document.createElement("div"); points.className = "help"; points.style.lineHeight = "1.7"; points.textContent = (item.contentType === "free" ? "Method: " : "Key points: ") + item.features.slice(0, 4).join(" • "); content.append(points) } if (item.slug) { const link = document.createElement("div"); link.className = "card-link"; link.textContent = SITE_URL + "/course/" + item.slug; content.append(link) } if (item.youtubeVideoUrl || item.youtubeChannelUrl) { const links = document.createElement("div"); links.className = "youtube-links"; if (item.youtubeVideoUrl) { const a = document.createElement("a"); a.className = "youtube-link"; a.href = item.youtubeVideoUrl; a.target = "_blank"; a.rel = "noopener noreferrer"; a.innerHTML = '<i class="fa-brands fa-youtube"></i> Watch Video'; links.append(a) } if (item.youtubeChannelUrl) { const a = document.createElement("a"); a.className = "youtube-link btn-channel"; a.href = item.youtubeChannelUrl; a.target = "_blank"; a.rel = "noopener noreferrer"; a.innerHTML = '<i class="fa-solid fa-tv"></i> Channel'; links.append(a) } content.append(links) } article.append(content); const actions = document.createElement("div"); actions.className = "card-actions"; if (item.slug) { const open = document.createElement("a"); open.className = "card-action-btn"; open.href = SITE_URL + "/course/" + item.slug; open.target = "_blank"; open.rel = "noopener noreferrer"; open.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square"></i> Open'; actions.append(open); const copy = document.createElement("button"); copy.className = "card-action-btn"; copy.type = "button"; copy.innerHTML = '<i class="fa-solid fa-copy"></i> Link'; copy.onclick = () => copyCourseLink(item.slug); actions.append(copy) } const edit = document.createElement("button"); edit.type = "button"; edit.className = "card-action-btn btn-edit"; edit.innerHTML = '<i class="fa-solid fa-pen"></i> Edit'; edit.onclick = () => populateEditForm(id, item); actions.append(edit); const del = document.createElement("button"); del.type = "button"; del.className = "card-action-btn btn-delete"; del.innerHTML = '<i class="fa-solid fa-trash"></i> Delete'; del.onclick = () => deleteCard(id); actions.append(del); article.append(actions); return article }
+      function renderCourses() { const container = $("admin-cards-container"); if (!container) return; const q = ($("courseSearch")?.value || "").trim().toLowerCase(), type = $("courseTypeFilter")?.value || "all", cat = $("courseCategoryFilter")?.value || "all"; const list = coursesData.filter(c => (type === "all" || c.contentType === type) && (cat === "all" || c.courseCategory === cat) && (!q || [c.title, c.description, c.courseCategoryName, c.subCategory].some(v => String(v || "").toLowerCase().includes(q)))); $("courseCountBadge").textContent = list.length + " records"; container.innerHTML = ""; if (!list.length) { container.innerHTML = '<div class="empty-state"><i class="fa-regular fa-folder-open"></i><p>No matching Sadhna records.</p></div>'; return } list.forEach(c => container.append(createCourseCard(c.id, c))) }
+      function renderRecent() { const el = $("recent-courses"); if (!el) return; el.innerHTML = ""; if (!coursesData.length) { el.innerHTML = '<p class="notice">No course records found yet.</p>'; return } coursesData.slice(0, 5).forEach(c => { const row = document.createElement("div"); row.style.cssText = "display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1f1f6"; const icon = document.createElement("span"); icon.className = "stat-icon " + (c.contentType === "free" ? "ic-cyan" : "ic-purple"); icon.innerHTML = c.contentType === "free" ? '<i class="fa-solid fa-gift"></i>' : '<i class="fa-solid fa-book"></i>'; const text = document.createElement("div"); text.style.cssText = "min-width:0;flex:1"; const strong = document.createElement("strong"); strong.style.cssText = "display:block;font-size:11px;overflow-wrap:anywhere"; strong.textContent = c.title || "Untitled"; const small = document.createElement("small"); small.style.cssText = "display:block;font-size:10px;color:#999bad;margin-top:4px"; small.textContent = (c.contentType === "free" ? "Free" : "Paid") + " · " + (c.courseCategoryName || categoriesData.find(x => x.id === c.courseCategory)?.name || "Uncategorized"); text.append(strong, small); row.append(icon, text); el.append(row) }) }
+      function renderMedia() { const el = $("media-list"); if (!el) return; const list = coursesData.filter(c => c.youtubeVideoUrl || c.youtubeThumbnail); $("mediaCountBadge").textContent = list.length + " videos"; el.innerHTML = ""; if (!list.length) { el.innerHTML = '<div class="empty-state"><i class="fa-brands fa-youtube"></i><p>No YouTube videos found in course records.</p></div>'; return } list.forEach(c => el.append(createCourseCard(c.id, c))) }
+      async function handleFormSubmit(e) { e.preventDefault(); const title = $("title").value.trim(), categoryId = $("courseCategory").value, subCategory = $("subCategory").value || "", contentType = $("contentType").value; if (!title) return toast("Please enter a title."); if (!categoryId) return toast("Please select a category."); if (contentType !== "free" && !$("fee").value.trim()) return toast("Please enter the fee for paid Sadhna."); generateSEOIfEmpty(); const cat = categoriesData.find(c => c.id === categoryId), videoUrl = $("youtubeVideoUrl").value.trim(), videoId = getYouTubeVideoId(videoUrl); const data = { contentType, courseCategory: categoryId, courseCategoryName: cat?.name || "", subCategory, duration: $("duration").value.trim(), title, description: getDescriptionHTML(), features: ($("features").value || "").split(",").map(s => s.trim()).filter(Boolean), fee: contentType === "free" ? "0" : $("fee").value.trim(), youtubeChannelUrl: $("youtubeChannelUrl").value.trim(), youtubeVideoUrl: videoUrl, youtubeVideoId: videoId, youtubeThumbnail: videoId ? getYouTubeThumbnail(videoUrl) : "", seoTitle: $("seoTitle").value.trim(), seoDescription: $("seoDescription").value.trim(), seoKeywords: $("seoKeywords").value.split(",").map(s => s.trim()).filter(Boolean), updatedAt: firebase.firestore.FieldValue.serverTimestamp() }; const btn = $("submit-btn"); btn.disabled = true; try { if (editingDocId) { await db.collection("courses").doc(editingDocId).update(data); toast("Course updated successfully.") } else { const ref = await db.collection("courses").add({ ...data, createdAt: firebase.firestore.FieldValue.serverTimestamp() }); await ref.update({ slug: slugify(title) + "-" + ref.id.substring(0, 6) }); toast(contentType === "free" ? "Free mantra added successfully." : "Sadhna added successfully.") } resetForm() } catch (err) { console.error("Course save error", err); toast("Could not save course: " + err.message) } finally { btn.disabled = false } }
+      function populateEditForm(id, item) { editingDocId = id; showSection("courses"); $("editingBadge").textContent = "EDIT MODE"; $("courseCategory").value = item.courseCategory || ""; updateSubCategoryUI(item.subCategory || ""); $("contentType").value = item.contentType || "paid"; updateContentTypeUI(); $("duration").value = item.duration || ""; $("title").value = item.title || ""; setDescriptionHTML(item.description || ""); $("features").value = Array.isArray(item.features) ? item.features.join(", ") : ""; $("fee").value = item.fee || ""; $("youtubeChannelUrl").value = item.youtubeChannelUrl || ""; $("youtubeVideoUrl").value = item.youtubeVideoUrl || ""; updateYouTubePreview(); $("seoTitle").value = item.seoTitle || ""; $("seoDescription").value = item.seoDescription || ""; $("seoKeywords").value = Array.isArray(item.seoKeywords) ? item.seoKeywords.join(", ") : ""; $("form-heading").textContent = "Edit Sadhna Details"; $("submit-btn").innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Update Sadhna'; window.scrollTo({ top: 0, behavior: "smooth" }) }
+      function resetForm() { $("sadhna-form").reset(); editingDocId = null; if (descriptionQuill) descriptionQuill.setText(""); $("form-heading").textContent = "Add New Sadhna Details"; $("submit-btn").innerHTML = '<i class="fa-solid fa-plus"></i> Add Sadhna'; $("editingBadge").textContent = "CREATE MODE"; $("contentType").value = "paid"; $("courseCategory").value = ""; updateContentTypeUI(); updateSubCategoryUI(); $("youtube-preview").classList.add("hidden"); $("youtube-preview-image").src = "" }
+      async function copyCourseLink(slug) { const url = SITE_URL + "/course/" + slug; try { await navigator.clipboard.writeText(url); toast("Course link copied.") } catch (e) { prompt("Copy course link:", url) } }
+      async function deleteCard(id) { if (!confirm("Do you want to delete this Sadhna record? This cannot be undone.")) return; try { await db.collection("courses").doc(id).delete(); if (editingDocId === id) resetForm(); toast("Course deleted.") } catch (e) { console.error(e); toast("Could not delete course: " + e.message) } }
+      function handleLogin(e) { e.preventDefault(); const email = $("login-email").value.trim(), pass = $("login-password").value; $("login-error").textContent = ""; const btn = $("login-submit"); btn.disabled = true; auth.signInWithEmailAndPassword(email, pass).catch(err => { $("login-error").textContent = "Login failed: " + err.message }).finally(() => btn.disabled = false) } function handleLogout() { auth.signOut().catch(e => toast("Sign out failed: " + e.message)) }
+      auth.onAuthStateChanged(user => { if (user) { $("login-section").classList.add("hidden"); $("admin-dashboard").classList.remove("hidden"); $("sidebar-user").textContent = user.email || "Website Administrator"; if (!$("login-error").textContent) $("login-error").textContent = ""; loadCategories(); loadAdminCards() } else { $("login-section").classList.remove("hidden"); $("admin-dashboard").classList.add("hidden"); if (coursesUnsub) { coursesUnsub(); coursesUnsub = null } if (categoriesUnsub) { categoriesUnsub(); categoriesUnsub = null } coursesData = []; categoriesData = [] } });
+      $("login-form").addEventListener("submit", handleLogin); $("sadhna-form").addEventListener("submit", handleFormSubmit); $("category-form").addEventListener("submit", handleCategorySubmit); $("category-reset-btn").addEventListener("click", resetCategoryForm); $("reset-form-btn").addEventListener("click", resetForm); $("contentType").addEventListener("change", updateContentTypeUI); $("courseCategory").addEventListener("change", () => updateSubCategoryUI()); $("youtubeVideoUrl").addEventListener("input", updateYouTubePreview); $("title").addEventListener("input", generateSEOIfEmpty); $("courseSearch").addEventListener("input", renderCourses); $("courseTypeFilter").addEventListener("change", renderCourses); $("courseCategoryFilter").addEventListener("change", renderCourses); $("globalSearch").addEventListener("input", e => { const q = e.target.value.trim().toLowerCase(); const match = Object.keys({ overview: 1, courses: 1, categories: 1, media: 1 }).find(k => k.includes(q) || ({ overview: "dashboard overview", courses: "courses sadhna", categories: "category management", media: "video youtube" }[k]).includes(q)); if (q && match) showSection(match) });
+      function weatherInfo(code, isDay) { if (code === 0) return { text: "Clear sky", icon: isDay ? "fa-sun" : "fa-moon" }; if ([1, 2].includes(code)) return { text: "Mainly clear / partly cloudy", icon: isDay ? "fa-cloud-sun" : "fa-cloud-moon" }; if (code === 3) return { text: "Overcast", icon: "fa-cloud" }; if ([45, 48].includes(code)) return { text: "Foggy", icon: "fa-smog" }; if ([51, 53, 55, 56, 57].includes(code)) return { text: "Drizzle", icon: "fa-cloud-rain" }; if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return { text: "Rain", icon: "fa-cloud-showers-heavy" }; if ([71, 73, 75, 77, 85, 86].includes(code)) return { text: "Snow", icon: "fa-snowflake" }; if ([95, 96, 99].includes(code)) return { text: "Thunderstorm", icon: "fa-cloud-bolt" }; return { text: "Current conditions", icon: "fa-cloud-sun" } }
+      async function loadWeather() { const btn = $("refreshWeather"); btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Loading'; $("weatherDesc").textContent = "Fetching current weather…"; try { const url = "https://api.open-meteo.com/v1/forecast?latitude=22.0797&longitude=82.1409&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&timezone=Asia%2FKolkata"; const res = await fetch(url, { cache: "no-store" }); if (!res.ok) throw new Error("Weather API returned " + res.status); const data = await res.json(), c = data.current, w = weatherInfo(c.weather_code, c.is_day); $("weatherTemp").textContent = Math.round(c.temperature_2m) + "°C"; $("weatherDesc").textContent = w.text + " · Feels like " + Math.round(c.apparent_temperature) + "°C"; $("weatherIcon").innerHTML = '<i class="fa-solid ' + w.icon + '"></i>'; $("weatherHumidity").textContent = c.relative_humidity_2m + "%"; $("weatherWind").textContent = Math.round(c.wind_speed_10m) + " km/h" } catch (e) { console.error(e); $("weatherDesc").textContent = "Weather unavailable. Check connection and retry."; $("weatherTemp").textContent = "--°C" } finally { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-rotate"></i> Refresh' } } $("refreshWeather").addEventListener("click", loadWeather); loadWeather(); initializeDescriptionEditor(); updateContentTypeUI();
+   </script>
+</body>
+
+</html>

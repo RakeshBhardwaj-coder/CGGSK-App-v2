@@ -1,0 +1,46 @@
+.ad-wrapper {
+  width: 100%;
+  margin: 20px auto;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.horizontal-ad-container {
+  max-width: 728px;
+}
+
+.vertical-ad-container {
+  max-width: 300px;
+}
+
+.ad-label {
+  display: block;
+  font-size: 10px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.ad-content-box {
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  box-sizing: border-box;
+}
+
+.vertical-ad-container .ad-content-box {
+  min-height: 250px;
+}
+
+.ad-placeholder {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+}

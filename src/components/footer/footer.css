@@ -1,0 +1,168 @@
+/* Footer Main Section - Professional Left-Aligned */
+.footer {
+  width: 100%;
+  background-color: #111827; /* डार्क ऑफिशियल टोन */
+  color: #f3f4f6;
+  padding: 50px 30px 20px; /* चारों तरफ से बढ़िया स्पेसिंग */
+  box-sizing: border-box;
+  font-family: inherit;
+  margin-top: 40px;
+  border-top: 3px solid #215cff; /* ऊपर नीली ऑफिशियल पट्टी */
+}
+
+.footer-inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Grid Layout - Left Aligned */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr; /* ब्रांड सेक्शन को थोड़ा ज्यादा स्पेस */
+  gap: 40px;
+  align-items: start;
+  text-align: left; /* टेक्स्ट बाईं तरफ रहेगा */
+}
+
+/* Brand Section */
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer-brand h3 {
+  margin: 0 0 10px 0;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-om {
+  color: #f59e0b; /* ॐ के लिए सुनहरा रंग */
+  font-size: 22px;
+}
+
+.footer-brand p {
+  margin: 0 0 15px 0;
+  color: #9ca3af;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.brand-footer-logo {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+/* YouTube Link Button */
+.footer-youtube {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #1f2937;
+  color: #fca5a5;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #374151;
+  transition: background 0.2s ease;
+}
+
+.footer-youtube:hover {
+  background: #374151;
+}
+
+/* Columns (Contact & Location) */
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer-column h4 {
+  margin: 0 0 15px 0;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 650;
+  border-bottom: 2px solid #215cff;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.footer-column p {
+  margin: 0 0 10px 0;
+  color: #d1d5db;
+  font-size: 13.5px;
+  line-height: 1.6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-address {
+  color: #9ca3af !important;
+  margin-top: -4px !important;
+  padding-left: 20px; /* पते को आइकॉन की सीध में सही करने के लिए */
+}
+
+/* Bottom Bar */
+.footer-bottom {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #1f2937;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: #9ca3af;
+  text-align: left;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+/* Responsive Tablet */
+@media (max-width: 950px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+  }
+}
+
+/* Responsive Mobile */
+@media (max-width: 600px) {
+  .footer {
+    padding: 35px 20px 15px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    text-align: left;
+  }
+
+  .footer-brand,
+  .footer-column {
+    align-items: flex-start;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+}

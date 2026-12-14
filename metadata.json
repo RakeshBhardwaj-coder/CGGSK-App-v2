@@ -1,0 +1,6 @@
+{
+  "name": "CG Gramin Shadhna Kendra",
+  "description": "Course portal and administration dashboard for CG Gramin Shadhna Kendra.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,306 @@
+.aboutus-section {
+  width: 100%;
+  background: #fafafa;
+  color: #111827;
+  font-family: inherit;
+}
+
+.aboutus-section * {
+  box-sizing: border-box;
+}
+
+/* YouTube banner */
+.aboutus-youtube {
+  background: #fff8f8;
+  border-top: 1px solid #ffe0e0;
+  border-bottom: 1px solid #ffe0e0;
+  padding: 25px 24px;
+}
+
+.aboutus-youtube-inner {
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.aboutus-youtube-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.aboutus-youtube-icon {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #ed0010;
+  border-radius: 11px;
+}
+
+.aboutus-youtube-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.aboutus-youtube-info h3 {
+  margin: 0 0 3px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.aboutus-youtube-info p {
+  margin: 0;
+  font-size: 11px;
+  color: #667085;
+  line-height: 1.7;
+}
+
+.aboutus-youtube-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  padding: 10px 16px;
+  color: white;
+  background: #ed0010;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 2px 4px #00000012;
+  transition: background 0.2s;
+}
+
+.aboutus-youtube-button:hover {
+  background: #c9000d;
+}
+
+/* Mission section */
+.aboutus-mission {
+  padding: 40px 24px;
+  background: #fafafa;
+}
+
+.aboutus-mission-card {
+  max-width: 610px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 30px 32px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px #00000012;
+}
+
+.aboutus-om {
+  width: 98px;
+  height: 98px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #dbeafe;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 3px #0000001a;
+  color: #2872ff;
+  font-size: 38px;
+}
+
+.aboutus-mission-content {
+  min-width: 0;
+}
+
+.aboutus-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border: 1px solid #bfdbfe;
+  border-radius: 20px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.aboutus-mission-content h2 {
+  margin: 5px 0 8px;
+  font-size: 22px;
+  line-height: 1.4;
+  color: #111;
+}
+
+.aboutus-mission-content p {
+  margin: 0 0 8px;
+  font-size: 11px;
+  line-height: 1.9;
+  color: #475569;
+}
+
+.aboutus-mission-content p:last-child {
+  margin-bottom: 0;
+}
+
+.aboutus-mission-content a {
+  color: #075cff;
+  font-weight: 600;
+}
+
+/* Contact section */
+.aboutus-contact-section {
+  text-align: center;
+  padding: 35px 24px 40px;
+  background: #fff;
+}
+
+.aboutus-contact-section h2 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  font-weight: 750;
+  color: #111;
+}
+
+.aboutus-contact-section > p {
+  max-width: 380px;
+  margin: 0 auto 20px;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.aboutus-contact-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.aboutus-call-button,
+.aboutus-whatsapp-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 20px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 2px 4px #00000018;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.aboutus-call-button {
+  background: #215cff;
+}
+
+.aboutus-whatsapp-button {
+  background: #009f68;
+}
+
+.aboutus-call-button:hover,
+.aboutus-whatsapp-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.95);
+}
+
+
+/* Tablet */
+@media (max-width: 700px) {
+  .aboutus-youtube-inner {
+    flex-wrap: wrap;
+  }
+
+  .aboutus-youtube-button {
+    margin-left: 45px;
+  }
+
+  .aboutus-mission-card {
+    padding: 25px;
+    gap: 20px;
+  }
+
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .aboutus-youtube {
+    padding: 20px 16px;
+  }
+
+  .aboutus-youtube-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .aboutus-youtube-info {
+    align-items: flex-start;
+  }
+
+  .aboutus-youtube-info h3 {
+    font-size: 14px;
+  }
+
+  .aboutus-youtube-info p {
+    font-size: 10px;
+  }
+
+  .aboutus-youtube-button {
+    margin-left: 45px;
+  }
+
+  .aboutus-mission {
+    padding: 28px 16px;
+  }
+
+  .aboutus-mission-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 23px 20px;
+  }
+
+  .aboutus-om {
+    width: 76px;
+    height: 76px;
+    font-size: 32px;
+  }
+
+  .aboutus-mission-content h2 {
+    font-size: 21px;
+  }
+
+  .aboutus-mission-content p {
+    font-size: 12px;
+  }
+
+  .aboutus-contact-section {
+    padding: 30px 18px;
+  }
+
+  .aboutus-contact-section h2 {
+    font-size: 19px;
+  }
+
+  .aboutus-contact-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .aboutus-call-button,
+  .aboutus-whatsapp-button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+}
