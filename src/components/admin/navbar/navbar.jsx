@@ -42,6 +42,7 @@ function Navbar({ activeSection, setActiveSection, setSidebarOpen, currentUser, 
              activeSection === 'categories' ? 'Manage Categories' : 
              activeSection === 'users' ? 'Manage Users' :
              activeSection === 'purchased' ? 'Manage Purchases' : 
+             activeSection === 'posts' ? 'Manage Posts & Email' :
              activeSection === 'registrations' ? 'Manage Registrations' :
              activeSection === 'rules' ? 'Rules & Conditions' :
              activeSection === 'editPages' ? 'Edit Website Pages' : 'Dashboard'}

@@ -14,6 +14,7 @@ import Users from './users/users';
 import EditableDashboard from './editPages/editableDashboard.jsx'; // 🌟 1. EditPages component import kiya gaya hai
 import AdminRegistrations from './registrations/AdminRegistrations.jsx';
 import AdminRules from './rules/AdminRules.jsx';
+import AdminPosts from './posts/AdminPosts.jsx';
 
 import './dashboard.css';
 
@@ -139,6 +140,7 @@ function Dashboard() {
               )}
               {activeSection === 'users' && <Users />}
               {activeSection === 'purchased' && <AdminPurchased />}
+              {activeSection === 'posts' && <AdminPosts />}
               {activeSection === 'registrations' && <AdminRegistrations courses={courses} />}
               {activeSection === 'rules' && <AdminRules />}
               

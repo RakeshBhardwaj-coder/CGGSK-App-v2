@@ -134,6 +134,8 @@ function Navbar({ onNavigate }) {
 
         let sectionId = link.toLowerCase();
 
+        if (link === 'Posts') sectionId = 'posts';
+
         if (link === 'AboutUs') sectionId = 'aboutus';
 
         if (link === 'Information') sectionId = 'information';
@@ -378,6 +380,28 @@ function Navbar({ onNavigate }) {
                     >
 
                         <span className="nav-icon">✨</span> Home
+
+                    </a>
+
+                </li>
+
+
+
+                {/* 3b. Posts Link (right after Home) */}
+
+                <li className="posts-item">
+
+                    <a
+
+                        href="#posts"
+
+                        className={activeLink === 'Posts' ? 'active-link' : ''}
+
+                        onClick={(e) => { e.preventDefault(); handleNavClick('Posts'); }}
+
+                    >
+
+                        <span className="nav-icon">📢</span> Posts
 
                     </a>
 

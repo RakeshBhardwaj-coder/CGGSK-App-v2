@@ -63,6 +63,9 @@ function Sidebar({
             <button className={activeSection === 'purchased' ? 'active' : ''} onClick={() => { setActiveSection('purchased'); setSidebarOpen(false); }}>
               <i className="fa-solid fa-receipt"></i> Purchased Orders
             </button>
+            <button className={activeSection === 'posts' ? 'active' : ''} onClick={() => { setActiveSection('posts'); setSidebarOpen(false); }}>
+              <i className="fa-solid fa-bullhorn"></i> Posts & Updates
+            </button>
             <button className={activeSection === 'registrations' ? 'active' : ''} onClick={() => { setActiveSection('registrations'); setSidebarOpen(false); }}>
               <i className="fa-solid fa-id-card"></i> Registrations
             </button>

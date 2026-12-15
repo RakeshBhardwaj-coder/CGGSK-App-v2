@@ -11,6 +11,7 @@ import Login from './components/login/login.jsx';
 import Dashboard from './components/admin/dashboard.jsx';
 import Purchased from './components/userpurchased/purchased.jsx';
 import Ads from './components/ads/ads.jsx'; // 🌟 Ads component import kiya gaya hai
+import Posts from './components/posts/posts.jsx';
 import RegistrationForm from './components/registration/RegistrationForm.jsx';
 
 function scrollToTargetSection(sectionId) {
@@ -100,6 +101,7 @@ function MainLayout() {
         {!isDetailActive && currentView === 'home' && (
           <>
             <Home hasAd={false} adContent={<Ads type="horizontal" />} />
+            <Posts />
             <Process />
             <Information />
             <AboutUs />
